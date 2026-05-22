@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Bulb Toggle - កែសម្រួល</title>
+    <style>
+        /* កូដ CSS ដើម ជាមួយនឹងការកែសម្រួលបន្តិចបន្តួច */
+        :root {
+            --bg-dark: #232b32;
+            --bg-light: #fef0cd;
+            --lamp-dark: #b0b0b0;
+            --lamp-light: #f3f386;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column; /* តម្រៀបធាតុចុះក្រោម */
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-dark);
+            transition: background-color 0.4s ease;
+            overflow: hidden;
+            color: #fff; /* ពណ៌អក្សរលំនាំដើម */
+            font-family: 'Khmer OS Battambang', sans-serif; /* ប្រើហ្វុនខ្មែរ */
+        }
+
+        /* កុងតឺន័រផ្ទុកអំពូល ខ្សែ និងឈ្មោះ */
+        .lamp-container {
+            position: relative;
+            display: flex;
+            align-items: center; /* តម្រៀបធាតុឱ្យនៅកណ្តាលតាមលំដាប់ផ្ដេក */
+        }
+
+        .toggle-scene {
+            position: absolute;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1; /* ដាក់អំពូលនៅពីក្រោមឈ្មោះ */
+        }
+
+        .bulb {
+            width: 80px;
+            height: 80px;
+            background-color: var(--lamp-dark);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+            z-index: 2;
+        }
+
+        .bulb::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+            background: #555;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .cord {
+            width: 4px;
+            height: 120px;
+            background-color: #ffffff;
+            position: relative;
+            margin-top: 15px;
+            transition: height 0.1s ease, background-color 0.4s ease;
+            z-index: 1;
+        }
+
+        .cord::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            transition: background-color 0.4s ease;
+        }
+
+        /* ស្លាកឈ្មោះអ្នកបង្កើត */
+        .creator-label {
+            position: absolute;
+            top: -30px; /* កម្ពស់ស្លាកឈ្មោះ */
+            right: -10px; /* ចម្ងាយស្លាកឈ្មោះពីខាងស្ដាំ */
+            background-color: rgba(255, 255, 255, 0.8); /* ពណ៌ផ្ទៃស្លាក */
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #333; /* ពណ៌អក្សរស្លាក */
+            z-index: 3; /* ដាក់ស្លាកឈ្មោះនៅពីលើអំពូល */
+        }
+
+        /* នៅពេលដែលអំពូលភ្លឺ (Active/On) */
+        
+        body.on {
+            background-color: var(--bg-light);
+        }
+
+        body.on .bulb {
+            background-color: var(--lamp-light);
+            box-shadow: 0 0 60px #f3f386, inset 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        body.on .cord, body.on .cord::after {
+            background-color: #000000;
+        }
+
+        .toggle-scene:active .cord {
+            height: 135px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lamp-container">
+        <div class="toggle-scene" id="lampToggle">
+            <div class="bulb"></div>
+            <div class="cord"></div>
+        </div>
+        <div class="creator-label">បង្កើតដោយ៖ [វឌ្ឍនា]</div>
+    </div>
+
+    <script>
+        const lampToggle = document.getElementById('lampToggle');
+        const body = document.body;
+
+        lampToggle.addEventListener('click', () => {
+            body.classList.toggle('on');
+        });
+    </script>
+
+</body>
+</html>
